@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중학교 선생님 플랫폼·AI 활용 조사</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    background: #ececef;
+    font-family: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+                 "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    word-break: keep-all;
+  }
+
+  /* 시안 폭 1052px 기준. --u = 시안의 1px 이며 화면 폭에 맞춰 비례 축소됩니다. */
+  .event {
+    max-width: 1052px;
+    margin: 0 auto;
+    container-type: inline-size;
+  }
+  .event__inner {
+    --u: calc(100cqw / 1052);
+    background: linear-gradient(180deg, #adadb3 0%, #9c9da4 48%, #7a7c84 100%);
+    text-align: center;
+    letter-spacing: -0.03em;
+    overflow: hidden;
+  }
+  :where(.event) :where(h1, h2, h3, p, ul, dl, dd) { margin: 0; padding: 0; }
+
+  /* ---------- 상단 히어로 ---------- */
+  .hero {
+    min-height: calc(var(--u) * 622);
+    padding: calc(var(--u) * 126) calc(var(--u) * 40) calc(var(--u) * 150);
+    background: #00c9d2;
+    clip-path: ellipse(79% 100% at 50% 0);
+  }
+  .hero__eyebrow {
+    display: inline-block;
+    padding-bottom: calc(var(--u) * 5);
+    border-bottom: calc(var(--u) * 5) solid #111;
+    color: #111;
+    font-size: max(13px, calc(var(--u) * 34));
+    font-weight: 500;
+    line-height: 1.25;
+  }
+  .hero__title {
+    margin-top: calc(var(--u) * 20);
+    color: #fff;
+    font-size: calc(var(--u) * 98);
+    font-weight: 900;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-shadow: 0 calc(var(--u) * 4) calc(var(--u) * 12) rgba(0, 0, 0, .12);
+  }
+  .hero__tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: calc(var(--u) * 12);
+    margin-top: calc(var(--u) * 32);
+    list-style: none;
+  }
+  .hero__tags li {
+    padding: calc(var(--u) * 10) calc(var(--u) * 20);
+    border-radius: 999px;
+    background: #d7f6f8;
+    color: #00a7b1;
+    font-size: max(11px, calc(var(--u) * 20));
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  /* ---------- 경품 ---------- */
+  .prize { padding-top: calc(var(--u) * 58); }
+  .prize__lead {
+    color: #111;
+    font-size: max(14px, calc(var(--u) * 32));
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .prize__title {
+    margin-top: calc(var(--u) * 6);
+    color: #000;
+    font-size: max(22px, calc(var(--u) * 54));
+    font-weight: 900;
+    line-height: 1.3;
+  }
+  .prize__stage {
+    position: relative;
+    height: calc(var(--u) * 450);
+    margin-top: calc(var(--u) * 22);
+  }
+  .prize__plate {
+    position: absolute;
+    left: calc(var(--u) * 170);
+    top: calc(var(--u) * 190);
+    width: calc(var(--u) * 712);
+    height: calc(var(--u) * 260);
+    padding-top: calc(var(--u) * 78);
+    border-radius: 50%;
+    background: #fff;
+  }
+  .prize__count {
+    color: #2fd24b;
+    font-size: calc(var(--u) * 58);
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .prize__desc {
+    color: #111;
+    font-size: calc(var(--u) * 36);
+    font-weight: 400;
+    line-height: 1.3;
+  }
+  .coupon {
+    position: absolute;
+    left: 50%;
+    top: calc(var(--u) * 24);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: calc(var(--u) * 304);
+    height: calc(var(--u) * 196);
+    border-radius: calc(var(--u) * 22);
+    background: linear-gradient(160deg, #5be06a 0%, #47d257 100%);
+    box-shadow:
+      calc(var(--u) * -4) calc(var(--u) * 9) 0 #2f9d3d,
+      0 calc(var(--u) * 22) calc(var(--u) * 26) rgba(0, 0, 0, .16);
+    color: #fff;
+    transform: translateX(-50%) rotate(-10deg);
+  }
+  .coupon__label {
+    font-size: calc(var(--u) * 25);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .coupon__amount {
+    font-size: calc(var(--u) * 54);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .spark { position: absolute; fill: #fff; }
+  .spark--lg { left: calc(var(--u) * 679); top: calc(var(--u) * 2);   width: calc(var(--u) * 36); height: calc(var(--u) * 44); }
+  .spark--sm { left: calc(var(--u) * 292); top: calc(var(--u) * 138); width: calc(var(--u) * 24); height: calc(var(--u) * 30); }
+  .dot { position: absolute; border-radius: 50%; background: #fff; }
+  .dot--a { left: calc(var(--u) * 735); top: calc(var(--u) * 59);  width: calc(var(--u) * 6); height: calc(var(--u) * 6); }
+  .dot--b { left: calc(var(--u) * 716); top: calc(var(--u) * 79);  width: calc(var(--u) * 4); height: calc(var(--u) * 4); }
+  .dot--c { left: calc(var(--u) * 328); top: calc(var(--u) * 167); width: calc(var(--u) * 8); height: calc(var(--u) * 8); }
+
+  /* ---------- 설문 조사 정보 ---------- */
+  .info { padding: calc(var(--u) * 62) calc(var(--u) * 40) 0; }
+  .info__badge {
+    display: inline-block;
+    padding: calc(var(--u) * 9) calc(var(--u) * 27);
+    border: calc(var(--u) * 3) solid #58585a;
+    border-radius: 999px;
+    background: #333;
+    color: #fff;
+    font-size: max(13px, calc(var(--u) * 28));
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  .info__item { margin-top: calc(var(--u) * 38); }
+  .info__item:first-child { margin-top: calc(var(--u) * 28); }
+  .info__item dt {
+    color: #55e254;
+    font-size: max(13px, calc(var(--u) * 26));
+    font-weight: 800;
+    line-height: 1.3;
+  }
+  .info__item dd {
+    margin-top: calc(var(--u) * 6);
+    color: #fff;
+    font-size: max(15px, calc(var(--u) * 34));
+    font-weight: 300;
+    line-height: 1.3;
+  }
+  .info__item dd.info__note {
+    margin-top: calc(var(--u) * 2);
+    color: rgba(255, 255, 255, .62);
+    font-size: max(11px, calc(var(--u) * 20));
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  /* ---------- 참여 버튼 ---------- */
+  .cta { padding: calc(var(--u) * 60) calc(var(--u) * 40) 0; }
+  .cta__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: calc(var(--u) * 12);
+    width: max(calc(var(--u) * 600), min(280px, 100%));
+    min-height: max(48px, calc(var(--u) * 86));
+    border: calc(var(--u) * 3) solid #5a5a5c;
+    border-radius: max(10px, calc(var(--u) * 16));
+    background: #333;
+    color: #ffd21f;
+    font-size: max(17px, calc(var(--u) * 38));
+    font-weight: 900;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color .15s ease, transform .15s ease;
+  }
+  .cta__button svg { width: .68em; height: .78em; fill: currentColor; }
+  .cta__button:hover { background: #222; transform: translateY(-2px); }
+  .cta__button:active { transform: translateY(0); }
+  .cta__button:focus-visible,
+  .notice__link:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  .cta__note {
+    margin-top: calc(var(--u) * 16);
+    color: rgba(255, 255, 255, .62);
+    font-size: max(11px, calc(var(--u) * 20));
+    line-height: 1.5;
+  }
+
+  /* ---------- 유의 사항 ---------- */
+  .notice {
+    margin: calc(var(--u) * 84) calc(var(--u) * 93) 0;
+    padding: calc(var(--u) * 40) calc(var(--u) * 6) calc(var(--u) * 88);
+    border-top: 1px solid rgba(0, 0, 0, .38);
+    text-align: left;
+  }
+  .notice__title {
+    color: #111;
+    font-size: max(13px, calc(var(--u) * 20));
+    font-weight: 800;
+    line-height: 1.4;
+  }
+  .notice__list {
+    margin-top: calc(var(--u) * 8);
+    list-style: none;
+    color: #1d1d1f;
+    font-size: max(12px, calc(var(--u) * 19));
+    line-height: 1.74;
+  }
+  .notice__list li { position: relative; padding-left: .6em; }
+  .notice__list li::before { content: "•"; position: absolute; left: 0; }
+  .notice__link {
+    display: inline-block;
+    margin: calc(var(--u) * 26) 0 0 calc(var(--u) * -5);
+    padding: max(7px, calc(var(--u) * 8)) max(12px, calc(var(--u) * 19));
+    border-radius: max(6px, calc(var(--u) * 8));
+    background: #555;
+    color: #fff;
+    font-size: max(12px, calc(var(--u) * 18));
+    font-weight: 500;
+    line-height: 1.3;
+    text-decoration: none;
+    transition: background-color .15s ease;
+  }
+  .notice__link:hover { background: #444; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta__button, .notice__link { transition: none; }
+    .cta__button:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<main class="event">
+  <div class="event__inner">
+
+    <!-- 상단 히어로 -->
+    <header class="hero">
+      <p class="hero__eyebrow">현장의 목소리로 완성하는 플랫폼</p>
+      <h1 class="hero__title">중학교 선생님<br>플랫폼·AI 활용 조사</h1>
+      <ul class="hero__tags">
+        <li>#중학교 선생님 누구나</li>
+        <li>#2,000명 추첨</li>
+        <li>#네이버페이 포인트 지급</li>
+      </ul>
+    </header>
+
+    <!-- 경품 -->
+    <section class="prize">
+      <p class="prize__lead">설문에 참여해 주시는 선생님께</p>
+      <h2 class="prize__title">네이버페이 포인트 GET!</h2>
+
+      <div class="prize__stage">
+        <svg class="spark spark--lg" viewBox="0 0 36 44" aria-hidden="true"><path d="M18 0c1.6 13.2 5.4 18.6 18 22-12.6 3.4-16.4 8.8-18 22C16.4 30.800 12.600 25.400 0 22 12.600 18.600 16.400 13.200 18 0z"/></svg>
+        <svg class="spark spark--sm" viewBox="0 0 36 44" aria-hidden="true"><path d="M18 0c1.6 13.2 5.4 18.6 18 22-12.6 3.4-16.4 8.8-18 22C16.4 30.800 12.600 25.400 0 22 12.600 18.600 16.400 13.200 18 0z"/></svg>
+        <span class="dot dot--a" aria-hidden="true"></span>
+        <span class="dot dot--b" aria-hidden="true"></span>
+        <span class="dot dot--c" aria-hidden="true"></span>
+
+        <!-- 쿠폰 카드: 공식 로고 이미지를 쓰려면 .coupon__label 자리에 <img>를 넣으세요 -->
+        <div class="coupon" aria-hidden="true">
+          <span class="coupon__label">네이버페이 포인트</span>
+          <span class="coupon__amount">5,000원</span>
+        </div>
+
+        <div class="prize__plate">
+          <p class="prize__count">2,000명 추첨</p>
+          <p class="prize__desc">네이버페이 포인트 5천 원</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 설문 조사 정보 -->
+    <section class="info">
+      <h2 class="info__badge">설문 조사 정보</h2>
+      <dl>
+        <div class="info__item">
+          <dt>참여 대상</dt>
+          <dd>중학교 선생님 누구나</dd>
+        </div>
+        <div class="info__item">
+          <dt>조사 내용</dt>
+          <dd>사용 중인 플랫폼과 AI 서비스 활용 경험</dd>
+          <dd class="info__note">(사용 중인 서비스, 활용 분야와 방법, 아쉬운 점 등)</dd>
+        </div>
+        <div class="info__item">
+          <dt>조사 기간</dt>
+          <dd>12월 14일(월)~ 12월 18일(금)</dd>
+        </div>
+        <div class="info__item">
+          <dt>포인트 지급</dt>
+          <dd>지급 일자 이내</dd>
+          <dd class="info__note">(당첨자에 한해 회원 정보의 휴대폰 번호로 개별 문자 발송)</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- 참여 버튼 -->
+    <section class="cta">
+      <a class="cta__button"
+         href="https://docs.google.com/forms/d/e/1FAIpQLSdmjmKrHnhppWji3VgVn2fl9-CmV6tqf7BMLnRUOTGCvZbc_w/viewform?usp=dialog"
+         target="_blank" rel="noopener noreferrer">
+        설문 참여하기
+        <svg viewBox="0 0 26 30" aria-hidden="true"><path d="M0 0l26 15L0 30z"/></svg>
+      </a>
+      <p class="cta__note">※ 설문은 1인 1회만 참여해 주세요. (중복 참여 불가)</p>
+    </section>
+
+    <!-- 유의 사항 -->
+    <section class="notice">
+      <h3 class="notice__title">꼭! 확인해 주세요!</h3>
+      <ul class="notice__list">
+        <li>본 설문 조사는 교사 인증을 받은 중학교 선생님만 참여 가능합니다.</li>
+        <li>응답 내용이 불성실하거나 중복 참여가 확인되면 포인트 지급 대상에서 제외됩니다.</li>
+        <li>본 이벤트는 내부 사정에 따라 변경되거나 조기 종료될 수 있습니다.</li>
+        <li>포인트는 회원 정보에 등록된 휴대폰 번호를 기준으로 지급되며, 잘못된 정보로 인한 미수령 시 재발송이 어렵습니다.</li>
+        <li>개인 정보 오류로 인한 불이익이 없도록 반드시 회원 정보에 등록된 개인 정보를 확인 부탁드립니다.</li>
+      </ul>
+      <a class="notice__link"
+         href="https://www.i-scream.co.kr/user/research/mypage/member_modify_check.do"
+         target="_blank" rel="noopener noreferrer">회원 정보 수정하기</a>
+    </section>
+
+  </div>
+</main>
+
+</body>
+</html>
